@@ -1,0 +1,1610 @@
+cat <<'EOF' > ~/Downloads/index.html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kedai Kopi Senja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #08090a;
+            --bg-secondary: #111317;
+            --bg-tertiary: #15181d;
+            --accent: #c48a3a;
+            --accent-light: #f0c674;
+            --accent-dark: #825c28;
+            --text-primary: #f6f1ea;
+            --text-muted: #b6aba0;
+            --text-soft: rgba(246, 241, 234, 0.75);
+            --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            --radius-lg: 26px;
+            --radius-md: 18px;
+            --radius-sm: 12px;
+            --transition: all 0.3s ease;
+            --container-width: min(1140px, 88vw);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top, rgba(24, 21, 18, 0.65), transparent 55%), var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.12;
+            z-index: -2;
+        }
+
+        body::before {
+            width: 420px;
+            height: 420px;
+            background: #5b411b;
+            top: -120px;
+            left: -90px;
+        }
+
+        body::after {
+            width: 540px;
+            height: 540px;
+            background: #2a1914;
+            bottom: -200px;
+            right: -120px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: var(--container-width);
+            margin: 0 auto;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background: rgba(8, 9, 10, 0.7);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+        }
+
+        .brand {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .brand__logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            display: grid;
+            place-items: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.45rem;
+            color: #08090a;
+            font-weight: 600;
+            box-shadow: 0 10px 24px rgba(196, 138, 58, 0.25);
+        }
+
+        .brand__text h1 {
+            font-size: 1.45rem;
+            letter-spacing: 0.08rem;
+        }
+
+        .brand__text span {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            letter-spacing: 0.2rem;
+        }
+
+        #nav-toggle {
+            display: none;
+        }
+
+        .nav-toggle-label {
+            display: none;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            transition: var(--transition);
+            line-height: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+        }
+
+        nav li a {
+            font-size: 0.95rem;
+            letter-spacing: 0.08rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            padding-bottom: 6px;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        nav li a:hover,
+        nav li a:focus {
+            color: var(--accent-light);
+            border-color: var(--accent);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 26px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            letter-spacing: 0.08rem;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn--primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: #080808;
+            box-shadow: 0 18px 30px rgba(196, 138, 58, 0.4);
+        }
+
+        .btn--primary::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, rgba(255,255,255,0.15), transparent 75%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .btn--primary:hover::after {
+            opacity: 1;
+        }
+
+        .btn--ghost {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            box-shadow: none;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .btn--ghost:hover {
+            border-color: rgba(255, 255, 255, 0.28);
+            color: var(--accent-light);
+        }
+
+        .hero {
+            padding: 120px 0 140px;
+            background:
+                linear-gradient(180deg, rgba(8, 9, 10, 0.72), rgba(8, 9, 10, 0.93)),
+                url("https://images.unsplash.com/photo-1503481766315-7a586b20f66a?auto=format&fit=crop&w=1500&q=80") center/cover no-repeat;
+            position: relative;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(196, 138, 58, 0.28), transparent 55%);
+            opacity: 0.65;
+            z-index: 0;
+        }
+
+        .hero__content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 38px;
+        }
+
+        .hero__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.28rem;
+            font-size: 0.78rem;
+            color: var(--accent-light);
+        }
+
+        .hero__eyebrow span {
+            width: 44px;
+            height: 1px;
+            background: var(--accent-light);
+        }
+
+        .hero__title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            max-width: 700px;
+            line-height: 1.15;
+        }
+
+        .hero__subtitle {
+            max-width: 600px;
+            color: var(--text-soft);
+        }
+
+        .hero__cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .hero__meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            padding: 26px;
+            background: rgba(17, 19, 23, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            backdrop-filter: blur(10px);
+            margin-top: 18px;
+        }
+
+        .hero__meta-item h3 {
+            font-size: 1.65rem;
+            font-weight: 600;
+            color: var(--accent-light);
+        }
+
+        .steam {
+            position: absolute;
+            width: 160px;
+            height: 180px;
+            left: 70%;
+            top: 18%;
+            display: grid;
+            gap: 16px;
+            opacity: 0.45;
+        }
+
+        .steam span {
+            display: block;
+            width: 100%;
+            height: 60px;
+            background: rgba(240, 198, 116, 0.18);
+            border-radius: 40% 60% 50% 50%;
+            transform-origin: center;
+            filter: blur(12px);
+            animation: steam 6s ease-in-out infinite;
+        }
+
+        .steam span:nth-child(2) {
+            animation-delay: 1.2s;
+            transform: scaleX(0.7);
+        }
+
+        .steam span:nth-child(3) {
+            animation-delay: 2.4s;
+            transform: scaleX(0.9);
+        }
+
+        @keyframes steam {
+            0% {
+                transform: translateY(20px) scale(0.9);
+                opacity: 0.55;
+            }
+            50% {
+                transform: translateY(-30px) scale(1.05);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(-80px) scale(0.8);
+                opacity: 0.1;
+            }
+        }
+
+        section {
+            padding: 110px 0;
+            position: relative;
+        }
+
+        section .section-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3.4vw, 3rem);
+        }
+
+        .section-heading p {
+            color: var(--text-soft);
+            max-width: 520px;
+        }
+
+        .cards-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .cards-grid--three {
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 30px;
+            display: grid;
+            gap: 18px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: -20% 40% 45% -40%;
+            background: radial-gradient(circle, rgba(196, 138, 58, 0.35), transparent 60%);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 0;
+        }
+
+        .card:hover::after {
+            opacity: 0.7;
+        }
+
+        .card__icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: rgba(196, 138, 58, 0.14);
+            display: grid;
+            place-items: center;
+            font-size: 1.35rem;
+            color: var(--accent-light);
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card p {
+            color: var(--text-soft);
+            position: relative;
+            z-index: 1;
+        }
+
+        .card ul {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card ul li {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            color: var(--text-soft);
+            font-size: 0.93rem;
+        }
+
+        .card ul li::before {
+            content: "✧";
+            color: var(--accent-light);
+            margin-top: 2px;
+        }
+
+        .card__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 100px;
+            background: rgba(196, 138, 58, 0.16);
+            color: var(--accent-light);
+            font-size: 0.78rem;
+            letter-spacing: 0.14rem;
+            text-transform: uppercase;
+        }
+
+        .menu-showcase {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 28px;
+        }
+
+        .menu-showcase__feature {
+            grid-column: span 5;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            display: grid;
+            gap: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .menu-showcase__feature h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+        }
+
+        .menu-showcase__feature p {
+            color: var(--text-soft);
+        }
+
+        .menu-highlight {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            display: grid;
+            gap: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .menu-highlight__item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 18px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .menu-highlight__item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .menu-highlight__item span {
+            font-size: 0.95rem;
+            color: var(--text-soft);
+        }
+
+        .menu-showcase__grid {
+            grid-column: span 7;
+            display: grid;
+            gap: 24px;
+        }
+
+        .menu-grid {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            display: grid;
+            gap: 18px;
+        }
+
+        .menu-grid__item {
+            display: grid;
+            gap: 8px;
+            padding: 18px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.02);
+            transition: var(--transition);
+        }
+
+        .menu-grid__item:hover {
+            background: rgba(196, 138, 58, 0.12);
+        }
+
+        .menu-grid__item h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .menu-grid__item .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            padding: 5px 12px;
+            border-radius: 24px;
+            border: 1px solid rgba(196, 138, 58, 0.4);
+            color: var(--accent-light);
+            letter-spacing: 0.1rem;
+            text-transform: uppercase;
+        }
+
+        .signature {
+            background: linear-gradient(110deg, rgba(20, 18, 17, 0.96), rgba(10, 11, 12, 0.92)),
+                        url("https://images.unsplash.com/photo-1536520002442-d57dc7d015c4?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 64px;
+            display: grid;
+            gap: 38px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .signature::after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(196, 138, 58, 0.25), transparent 60%);
+            top: -220px;
+            right: -120px;
+            filter: blur(4px);
+        }
+
+        .signature__header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            max-width: 600px;
+        }
+
+        .signature__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .signature-card {
+            background: rgba(12, 13, 14, 0.65);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .signature-card::before {
+            content: "";
+            position: absolute;
+            inset: -10% 50% 30% -30%;
+            background: radial-gradient(circle, rgba(196, 138, 58, 0.22), transparent 60%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .signature-card:hover::before {
+            opacity: 0.8;
+        }
+
+        .signature-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .signature-card p {
+            color: var(--text-soft);
+        }
+
+        .signature-card .note {
+            margin-top: 18px;
+            font-size: 0.82rem;
+            letter-spacing: 0.05rem;
+            text-transform: uppercase;
+            color: rgba(240, 198, 116, 0.78);
+        }
+
+        .numbers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 24px;
+            margin-top: 10px;
+        }
+
+        .numbers__item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-sm);
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .numbers__item h3 {
+            font-size: 2rem;
+            color: var(--accent-light);
+        }
+
+        .numbers__item span {
+            font-size: 0.85rem;
+            letter-spacing: 0.14rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .journey {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            display: grid;
+            gap: 32px;
+        }
+
+        .journey__timeline {
+            display: grid;
+            gap: 28px;
+            position: relative;
+        }
+
+        .journey__timeline::before {
+            content: "";
+            position: absolute;
+            left: 14px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: linear-gradient(180deg, rgba(196, 138, 58, 0.7), transparent);
+        }
+
+        .journey-step {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 20px;
+            align-items: start;
+            position: relative;
+        }
+
+        .journey-step__marker {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: rgba(196, 138, 58, 0.18);
+            border: 1px solid rgba(196, 138, 58, 0.6);
+            color: var(--accent-light);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .journey-step__content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .journey-step__content span {
+            display: inline-flex;
+            padding: 4px 14px;
+            border-radius: 20px;
+            background: rgba(196, 138, 58, 0.13);
+            color: var(--accent-light);
+            letter-spacing: 0.16rem;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-wrapper {
+            display: grid;
+            gap: 26px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .testimonial-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 28px;
+            display: grid;
+            gap: 18px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: "“";
+            position: absolute;
+            top: 20px;
+            right: 18px;
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: rgba(240, 198, 116, 0.24);
+        }
+
+        .testimonial-card p {
+            color: var(--text-soft);
+            font-style: italic;
+        }
+
+        .testimonial-card .author {
+            display: grid;
+            gap: 4px;
+        }
+
+        .testimonial-card .author strong {
+            font-size: 0.95rem;
+        }
+
+        .testimonial-card .author span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.12rem;
+            text-transform: uppercase;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 14px;
+        }
+
+        .gallery__item {
+            position: relative;
+            border-radius: 26px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            min-height: 220px;
+        }
+
+        .gallery__item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(0.9);
+            transition: var(--transition);
+        }
+
+        .gallery__item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(12, 13, 15, 0.3), rgba(12, 13, 15, 0.75));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery__item:hover img {
+            transform: scale(1.04);
+        }
+
+        .gallery__item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery__item--wide {
+            grid-column: span 6;
+        }
+
+        .gallery__item--tall {
+            grid-column: span 3;
+            min-height: 320px;
+        }
+
+        .gallery__caption {
+            position: absolute;
+            bottom: 16px;
+            left: 18px;
+            right: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery__item:hover .gallery__caption {
+            opacity: 1;
+        }
+
+        .events {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: grid;
+            gap: 24px;
+        }
+
+        .events__list {
+            display: grid;
+            gap: 22px;
+        }
+
+        .event {
+            display: grid;
+            grid-template-columns: 110px 1fr auto;
+            gap: 20px;
+            align-items: start;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 16px;
+        }
+
+        .event:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .event__date {
+            display: grid;
+            gap: 6px;
+        }
+
+        .event__date strong {
+            font-size: 1.4rem;
+            color: var(--accent-light);
+        }
+
+        .event__date span {
+            text-transform: uppercase;
+            letter-spacing: 0.18rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .event__meta {
+            display: grid;
+            gap: 6px;
+        }
+
+        .event__meta h4 {
+            font-size: 1.05rem;
+        }
+
+        .event__meta p {
+            color: var(--text-soft);
+            font-size: 0.93rem;
+        }
+
+        .event__action {
+            display: flex;
+            align-items: center;
+        }
+
+        .contact {
+            display: grid;
+            gap: 30px;
+            grid-template-columns: repeat(12, 1fr);
+        }
+
+        .contact__info {
+            grid-column: span 5;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 36px;
+            display: grid;
+            gap: 24px;
+        }
+
+        .contact__info-item {
+            display: grid;
+            gap: 4px;
+        }
+
+        .contact__info-item span {
+            letter-spacing: 0.12rem;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: var(--accent-light);
+        }
+
+        .contact__info-item p {
+            color: var(--text-soft);
+        }
+
+        .contact__form {
+            grid-column: span 7;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 36px;
+            display: grid;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 10px;
+        }
+
+        .form-group label {
+            letter-spacing: 0.1rem;
+            text-transform: uppercase;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: rgba(196, 138, 58, 0.45);
+            box-shadow: 0 0 0 3px rgba(196, 138, 58, 0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .map {
+            margin-top: 18px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            filter: saturate(0.85) contrast(0.95);
+        }
+
+        footer {
+            background: rgba(8, 9, 10, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 36px 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            align-items: center;
+        }
+
+        .footer-content p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            font-size: 0.82rem;
+            letter-spacing: 0.18rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-bottom: 1px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-light);
+            border-color: var(--accent-light);
+        }
+
+        @media (max-width: 1024px) {
+            .menu-showcase {
+                grid-template-columns: 1fr;
+            }
+            .menu-showcase__feature,
+            .menu-showcase__grid {
+                grid-column: span 12;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .gallery {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            .gallery__item--wide {
+                grid-column: span 6;
+            }
+            .gallery__item--tall {
+                grid-column: span 3;
+            }
+            .event {
+                grid-template-columns: 1fr;
+            }
+            .event__action {
+                justify-content: flex-start;
+            }
+            .contact {
+                grid-template-columns: 1fr;
+            }
+            .contact__info,
+            .contact__form {
+                grid-column: span 12;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle-label {
+                display: flex;
+            }
+            nav {
+                position: fixed;
+                inset: 78px 18px auto;
+                background: rgba(17, 19, 23, 0.95);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: var(--radius-md);
+                padding: 22px;
+                transform: scale(0.95);
+                opacity: 0;
+                pointer-events: none;
+                transition: var(--transition);
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 18px;
+            }
+            #nav-toggle:checked ~ nav {
+                transform: scale(1);
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .nav-toggle-label span {
+                display: block.
+            }
+            .hero {
+                padding: 100px 0.
+            }
+            .hero__meta {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)).
+            }
+            .steam {
+                display: none.
+            }
+            .signature {
+                padding: 44px 28px.
+            }
+        }
+
+        @media (max-width: 520px) {
+            .hero__title {
+                font-size: 2.2rem.
+            }
+            .hero__cta {
+                flex-direction: column.
+                align-items: stretch.
+            }
+            .cards-grid--three {
+                grid-template-columns: 1fr.
+            }
+            .gallery {
+                grid-template-columns: repeat(2, 1fr).
+            }
+            .gallery__item--wide,
+            .gallery__item--tall {
+                grid-column: span 2.
+            }
+            .numbers__item h3 {
+                font-size: 1.6rem.
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-bar">
+            <div class="brand">
+                <div class="brand__logo">KS</div>
+                <div class="brand__text">
+                    <h1>KEDAI SENJA</h1>
+                    <span>COFFEE • COMMUNITY</span>
+                </div>
+            </div>
+            <input type="checkbox" id="nav-toggle" aria-label="Menu navigasi">
+            <label for="nav-toggle" class="nav-toggle-label">
+                <svg width="22" height="18" viewBox="0 0 24 18" fill="none" aria-hidden="true">
+                    <rect y="0" width="24" height="2" rx="1" fill="#F6F1EA"/>
+                    <rect y="8" width="24" height="2" rx="1" fill="#F6F1EA"/>
+                    <rect y="16" width="24" height="2" rx="1" fill="#F6F1EA"/>
+                </svg>
+            </label>
+            <nav>
+                <ul>
+                    <li><a href="#tentang">Tentang</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#signature">Signature</a></li>
+                    <li><a href="#testimoni">Testimoni</a></li>
+                    <li><a href="#kontak">Hubungi</a></li>
+                </ul>
+            </nav>
+            <a class="btn btn--ghost" href="#reservasi">Reservasi</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="tentang">
+            <div class="container hero__content">
+                <div class="hero__eyebrow">
+                    <span></span>
+                    KOPI • KOMUNITAS • KISAH
+                </div>
+                <h2 class="hero__title">Hangatkan Senja dengan Aromanya, Rasakan Cerita dalam Setiap Cangkir.</h2>
+                <p class="hero__subtitle">
+                    Kedai Senja adalah tempat berkumpulnya penikmat kopi yang menghargai proses. Kami merangkum cerita biji kopi nusantara melalui teknik seduh presisi, suasana remang yang intim, dan pelayanan setulus senyum barista rumahan.
+                </p>
+                <div class="hero__cta">
+                    <a class="btn btn--primary" href="#menu">Lihat Menu Spesial</a>
+                    <a class="btn btn--ghost" href="#signature">Nikmati Signature Brew</a>
+                </div>
+                <div class="hero__meta">
+                    <div class="hero__meta-item">
+                        <h3>24</h3>
+                        <p>Variasi kopi single origin pilihan yang berganti setiap musim.</p>
+                    </div>
+                    <div class="hero__meta-item">
+                        <h3>7+</h3>
+                        <p>Metode seduh manual brew, dari V60 hingga Syphon.</p>
+                    </div>
+                    <div class="hero__meta-item">
+                        <h3>4</h3>
+                        <p>Ruang komunitas untuk workshop, cupping, dan sesi live music.</p>
+                    </div>
+                </div>
+                <div class="steam" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Kedai Kopi Responsif yang Memanjakan Mata dan Rasa</h2>
+                    <p>
+                        Dari pagi hingga larut malam, Kedai Senja menemani ritme Jakarta. Kami memadukan pengalaman digital yang elegan dengan cita rasa kopi yang tak tergantikan, sehingga setiap kunjungan terasa personal.
+                    </p>
+                </div>
+                <div class="cards-grid cards-grid--three">
+                    <article class="card">
+                        <div class="card__icon">☕</div>
+                        <h3>Barista Berpengalaman</h3>
+                        <p>Tim kami terdiri dari juara kompetisi latte art dan brewing nasional, siap meracik sesuai mood kamu.</p>
+                        <ul>
+                            <li>Menu personal berdasarkan preferensi rasa</li>
+                            <li>Storytelling biji kopi untuk tiap seduhan</li>
+                            <li>Sesi private brewing class setiap Rabu</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <div class="card__icon">🫘</div>
+                        <h3>Kurasi Biji Kopi</h3>
+                        <p>Biji diroasting medium-light untuk mengunci karakter rasa terbaik dari petani lokal.</p>
+                        <ul>
+                            <li>Single origin Aceh, Gayo, dan Flores</li>
+                            <li>Profil rasa floral, cokelat, hingga berry</li>
+                            <li>Roasting mingguan untuk menjaga kesegaran</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <div class="card__icon">🕯️</div>
+                        <h3>Suasana Senja</h3>
+                        <p>Nuansa remang, lilin hangat, playlist jazz, plus aroma kayu manis tipis yang bikin betah.</p>
+                        <ul>
+                            <li>Kursi empuk dengan panel akustik</li>
+                            <li>Area outdoor dengan lampu taman</li>
+                            <li>Wi-Fi cepat & stopkontak di setiap meja</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Menu Kopi Andalan Kami</h2>
+                    <p>Paduan rasa manis, pahit, hingga fruity dalam satu menu estetik. Cicipi racikan khas Kedai Senja yang membangunkan indera.</p>
+                </div>
+                <div class="menu-showcase">
+                    <div class="menu-showcase__feature">
+                        <div class="card__badge">Manual Brew Terlaris</div>
+                        <h3>Twilight Bloom V60</h3>
+                        <p>Single origin Flores Manggarai dengan catatan rasa citrus, caramel, dan floral yang lembut. Diseduh dengan suhu 92°C dan bloom 40 detik.</p>
+                        <div class="menu-highlight">
+                            <article class="menu-highlight__item">
+                                <div>
+                                    <h4>Kopi Susu Senja</h4>
+                                    <span>Blend arabika robusta dengan palm sugar dan sea salt foam.</span>
+                                </div>
+                                <strong>Rp42.000</strong>
+                            </article>
+                            <article class="menu-highlight__item">
+                                <div>
+                                    <h4>Cold Brew Aurora</h4>
+                                    <span>Disangrai medium, sweet finish, infused jeruk nipis.</span>
+                                </div>
+                                <strong>Rp48.000</strong>
+                            </article>
+                            <article class="menu-highlight__item">
+                                <div>
+                                    <h4>Affogato Gula Aren</h4>
+                                    <span>Espresso shot di atas gelato vanilla dengan sirup aren smoky.</span>
+                                </div>
+                                <strong>Rp45.000</strong>
+                            </article>
+                        </div>
+                    </div>
+                    <div class="menu-showcase__grid">
+                        <div class="menu-grid">
+                            <h3>Espresso Based</h3>
+                            <article class="menu-grid__item">
+                                <div class="tags">
+                                    <span class="tag">Signature</span>
+                                    <span class="tag">Hot & Iced</span>
+                                </div>
+                                <h4>Flat White Caramel Brûlée</h4>
+                                <p>Paduan espresso, susu uap velvet microfoam, sirup caramel brûlée homemade.</p>
+                            </article>
+                            <article class="menu-grid__item">
+                                <div class="tags">
+                                    <span class="tag">Classic</span>
+                                </div>
+                                <h4>Cortado Tamarin</h4>
+                                <p>Espresso ristretto dengan susu seimbang dan hint tamarin reduction.</p>
+                            </article>
+                            <article class="menu-grid__item">
+                                <div class="tags">
+                                    <span class="tag">Non-Dairy</span>
+                                </div>
+                                <h4>Mocha Almond Velvet</h4>
+                                <p>Espresso, cokelat 70%, susu almond, whip cream kayu manis.</p>
+                            </article>
+                        </div>
+                        <div class="menu-grid">
+                            <h3>Manual Brew</h3>
+                            <article class="menu-grid__item">
+                                <div class="tags">
+                                    <span class="tag">Pour Over</span>
+                                </div>
+                                <h4>Gayo Poppy Drip</h4>
+                                <p>Nusantara Gayo dengan notes cokelat, rempah, citrus, body tebal.</p>
+                            </article>
+                            <article class="menu-grid__item">
+                                <div class="tags">
+                                    <span class="tag">Immersion</span>
+                                </div>
+                                <h4>French Press Nebula</h4>
+                                <p>Blend Ethiopia & Guatemala, rasa plum, honey, dark chocolate linger.</p>
+                            </article>
+                            <article class="menu-grid__item">
+                                <div class="tags">
+                                    <span class="tag">Signature</span>
+                                </div>
+                                <h4>Syphon Galaxy</h4>
+                                <p>Seduhan syphon visual dramatis dengan profil rasa berry tart & cocoa nibs.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="signature">
+            <div class="container signature">
+                <div class="signature__header">
+                    <h3>Signature Brew Kami Mengangkat Cerita di Balik Setiap Biji.</h3>
+                    <p>Kopi tidak hanya diseduh, tapi dirangkai. Inilah seleksi racikan yang kami banggakan, diramu untuk lidah pencari pengalaman baru.</p>
+                </div>
+                <div class="signature__grid">
+                    <article class="signature-card">
+                        <h4>Midnight Orange Tonic</h4>
+                        <p>Espresso shot dengan tonic citrus, aroma kulit jeruk bakar, garnish rosemary berasap.</p>
+                        <p class="note">Pairing dengan panna cotta vanilla.</p>
+                    </article>
+                    <article class="signature-card">
+                        <h4>Senja Nitro Cloud</h4>
+                        <p>Nitro cold brew bertekstur creamy, infused roasted hazelnut & maple foam.</p>
+                        <p class="note">Disajikan dingin dengan es batu bulat.</p>
+                    </article>
+                    <article class="signature-card">
+                        <h4>Blooming Cascara Spark</h4>
+                        <p>Infus cascara, madu hutan, sedikit kombucha untuk pop sparkling ringan.</p>
+                        <p class="note">Seret manis, cocok sore hari.</p>
+                    </article>
+                    <article class="signature-card">
+                        <h4>Velvet Pandan Latte</h4>
+                        <p>Espresso blend dengan susu pandan wangi, percikan gula kelapa.</p>
+                        <p class="note">Best seller saat weekend.</p>
+                    </article>
+                </div>
+                <div class="numbers">
+                    <div class="numbers__item">
+                        <h3>96%</h3>
+                        <span>Kepuasan pelanggan</span>
+                    </div>
+                    <div class="numbers__item">
+                        <h3>38</h3>
+                        <span>Komunitas kopi bergabung</span>
+                    </div>
+                    <div class="numbers__item">
+                        <h3>12</h3>
+                        <span>Event kopi per bulan</span>
+                    </div>
+                    <div class="numbers__item">
+                        <h3>5</h3>
+                        <span>Collab roastery</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Perjalanan Biji Kopi Kami</h2>
+                    <p>Dari pegunungan teduh hingga cangkir di hadapanmu, kami memastikan setiap langkah penuh dedikasi.</p>
+                </div>
+                <div class="journey">
+                    <div class="journey__timeline">
+                        <article class="journey-step">
+                            <div class="journey-step__marker">1</div>
+                            <div class="journey-step__content">
+                                <span>Hulu</span>
+                                <h4>Pemetikan Hand-Pick Selektif</h4>
+                                <p>Bekerja sama dengan petani di Curup, Toraja, dan Bajawa untuk memilih cherry matang sempurna.</p>
+                            </div>
+                        </article>
+                        <article class="journey-step">
+                            <div class="journey-step__marker">2</div>
+                            <div class="journey-step__content">
+                                <span>Proses</span>
+                                <h4>Fermentasi & Roasting Artisan</h4>
+                                <p>Fermentasi natural 36 jam, lalu roasting profil medium-light untuk menjaga aroma fruity.</p>
+                            </div>
+                        </article>
+                        <article class="journey-step">
+                            <div class="journey-step__marker">3</div>
+                            <div class="journey-step__content">
+                                <span>Hilir</span>
+                                <h4>Seduh Presisi dan Plating Artistik</h4>
+                                <p>Setiap cangkir diseduh sesuai parameter rasa, disajikan dengan plating minimalis namun elegan.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimoni">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Kata Mereka tentang Kedai Senja</h2>
+                    <p>Dari pecinta kopi rumahan hingga kritikus kuliner, inilah kesan mereka setelah menikmati secangkir hangat kami.</p>
+                </div>
+                <div class="testimonial-wrapper">
+                    <article class="testimonial-card">
+                        <p>“Signature Nitro Cloud di Kedai Senja membuat rasa kopi jadi kompleks namun smooth. Tempatnya cozy banget untuk meeting santai atau nulis.”</p>
+                        <div class="author">
+                            <strong>Aldi Kurnia</strong>
+                            <span>Food Blogger • @senjagourmet</span>
+                        </div>
+                    </article>
+                    <article class="testimonial-card">
+                        <p>“Baristanya beneran memahami profil rasa. Aku minta kopi lebih fruity, langsung dikasih opsi Pink Bourbon yang bikin jatuh cinta.”</p>
+                        <div class="author">
+                            <strong>Nadya Saras</strong>
+                            <span>Home Brewer</span>
+                        </div>
+                    </article>
+                    <article class="testimonial-card">
+                        <p>“Workshop manual brew di sini buka wawasan tentang brewing. Tempat ini nunjukin kalau kopi itu seni, bukan cuma minuman.”</p>
+                        <div class="author">
+                            <strong>Guntur Adi</strong>
+                            <span>Komunitas Kopi Jakarta</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Galeri Senja</h2>
+                    <p>Momen-momen favorit pengunjung yang kami abadikan. Selamat menikmati visual aroma kopi.</p>
+                </div>
+                <div class="gallery">
+                    <figure class="gallery__item gallery__item--wide">
+                        <img src="https://images.unsplash.com/photo-1504753793650-d4a2b783c15e?auto=format&fit=crop&w=1600&q=80" alt="Barista menuangkan latte art">
+                        <figcaption class="gallery__caption">
+                            <strong>Latte Art Session</strong>
+                            <span>Setiap Jumat, 19.00</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery__item gallery__item--tall">
+                        <img src="https://images.unsplash.com/photo-1459755486867-b55449bb39ff?auto=format&fit=crop&w=900&q=80" alt="Beans roasting">
+                        <figcaption class="gallery__caption">
+                            <strong>Roasting Fresh</strong>
+                            <span>Daily</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery__item gallery__item--tall">
+                        <img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=900&q=80" alt="Cold brew">
+                        <figcaption class="gallery__caption">
+                            <strong>Signature Cold Brew</strong>
+                            <span>Best Seller</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="gallery__item gallery__item--wide">
+                        <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=1600&q=80" alt="Coffee shop interior">
+                        <figcaption class="gallery__caption">
+                            <strong>Ruang Komunitas</strong>
+                            <span>Reservasi Privat</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section id="reservasi">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Event & Workshop Kedai Senja</h2>
+                    <p>Jangan lewatkan agenda komunitas kami. Dari cupping session, rangkaian storytelling kopi, sampai live music intim.</p>
+                </div>
+                <div class="events">
+                    <div class="events__list">
+                        <article class="event">
+                            <div class="event__date">
+                                <strong>12</strong>
+                                <span>Oktober</span>
+                            </div>
+                            <div class="event__meta">
+                                <h4>Live Brewing: Gesha Exploration</h4>
+                                <p>Eksplorasi rasa Gesha Panama dan Kolombia dengan metode V60 & Aeropress. Kuota terbatas 18 orang.</p>
+                            </div>
+                            <div class="event__action">
+                                <a class="btn btn--ghost" href="#kontak">Daftar</a>
+                            </div>
+                        </article>
+                        <article class="event">
+                            <div class="event__date">
+                                <strong>22</strong>
+                                <span>Oktober</span>
+                            </div>
+                            <div class="event__meta">
+                                <h4>Latte Art Throwdown</h4>
+                                <p>Kompetisi latte art santai dengan juri dari barista champion Jakarta. Hadiah merchandise limited.</p>
+                            </div>
+                            <div class="event__action">
+                                <a class="btn btn--ghost" href="#kontak">Gabung</a>
+                            </div>
+                        </article>
+                        <article class="event">
+                            <div class="event__date">
+                                <strong>3</strong>
+                                <span>November</span>
+                            </div>
+                            <div class="event__meta">
+                                <h4>Coffee & Jazz Evening</h4>
+                                <p>Kolaborasi Kedai Senja dengan musisi jazz lokal, ditemani pairing dessert spesial.</p>
+                            </div>
+                            <div class="event__action">
+                                <a class="btn btn--ghost" href="#kontak">RSVP</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kontak">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Reservasi & Kolaborasi</h2>
+                    <p>Sampaikan kebutuhanmu. Barista kami siap membantu mulai dari reservasi meja, private event, hingga kolaborasi produk.</p>
+                </div>
+                <div class="contact">
+                    <div class="contact__info">
+                        <div class="contact__info-item">
+                            <span>Alamat</span>
+                            <p>Jl. Taman Senja No. 12, Kemang, Jakarta Selatan</p>
+                        </div>
+                        <div class="contact__info-item">
+                            <span>Jam Operasional</span>
+                            <p>Senin - Kamis: 08.00 - 23.00<br>Jumat - Minggu: 08.00 - 24.00</p>
+                        </div>
+                        <div class="contact__info-item">
+                            <span>Kontak</span>
+                            <p>Telp/WhatsApp: +62 812-3456-7890<br>Email: hello@kedaisenja.id</p>
+                        </div>
+                        <div class="map">
+                            <iframe title="Lokasi Kedai Senja" src="https://maps.google.com/maps?q=kemang%20jakarta&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed" width="100%" height="220" style="border:0;" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                    <form class="contact__form" name="kontak" method="POST">
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input type="text" id="name" name="name" placeholder="Tuliskan nama kamu" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email / No. WhatsApp</label>
+                            <input type="text" id="email" name="email" placeholder="Contoh: kamu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="topic">Topik Pesan</label>
+                            <input type="text" id="topic" name="topic" placeholder="Reservasi / Kolaborasi / Workshop">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Pesan / Detail</label>
+                            <textarea id="message" name="message" placeholder="Ceritakan kebutuhan kamu di sini..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn--primary">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2025 Kedai Senja. Diseduh dengan cinta dan sedikit rasa penasaran.</p>
+            <div class="footer-links">
+                <a href="#tentang">Tentang</a>
+                <a href="#menu">Menu</a>
+                <a href="#signature">Signature</a>
+                <a href="#kontak">Kontak</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+EOF
